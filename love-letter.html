@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给红宝宝的情书</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', 'STSong', 'SimSun', serif;
+            overflow: hidden;
+        }
+
+        .music-box {
+            position: relative;
+            width: 90%;
+            max-width: 500px;
+            perspective: 1000px;
+        }
+
+        .box-body {
+            background: linear-gradient(145deg, #2d1f3d, #1a1225);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.1),
+                0 0 100px rgba(255, 182, 193, 0.2);
+            border: 1px solid rgba(255,182,193,0.3);
+        }
+
+        .music-notes {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            animation: float 2s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255,182,193,0.8);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .title {
+            text-align: center;
+            color: #ffb6c1;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(255,182,193,0.6);
+            letter-spacing: 4px;
+        }
+
+        .letter {
+            background: rgba(255,248,240,0.95);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 
+                inset 0 0 30px rgba(139,90,43,0.1),
+                0 5px 20px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .letter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 79px, #e8d5b7 79px, #e8d5b7 81px, transparent 81px),
+                linear-gradient(#e8d5b7 1px, transparent 1px);
+            background-size: 100% 28px;
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: 10px;
+        }
+
+        .letter-content {
+            color: #4a3728;
+            font-size: 18px;
+            line-height: 1.8;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            margin-top: 30px;
+            color: #8b5a2b;
+            font-style: italic;
+            font-size: 16px;
+        }
+
+        .heart {
+            color: #e74c3c;
+            font-size: 24px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .btn-play {
+            display: block;
+            margin: 30px auto 0;
+            background: linear-gradient(145deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(196,69,105,0.4);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-play:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(196,69,105,0.5);
+        }
+
+        .sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffb6c1;
+            border-radius: 50%;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .photo-frame {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ff6b9d, #c44569);
+            padding: 4px;
+            box-shadow: 0 10px 30px rgba(196,69,105,0.3);
+        }
+
+        .photo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sparkles" id="sparkles"></div>
+    
+    <div class="music-box">
+        <div class="music-notes">🎵</div>
+        <div class="box-body">
+            <div class="photo-frame">
+                <div class="photo-inner">❤️</div>
+            </div>
+            <h1 class="title">致 红宝宝</h1>
+            <div class="letter">
+                <div class="letter-content">
+                    <p>亲爱的红宝宝：</p>
+                    <p>遇见你，是我这辈子最美好的意外。</p>
+                    <p>你的笑容像春天最温柔的风，</p>
+                    <p>你是我生命中唯一的女主角。</p>
+                    <p>我想和你一起慢慢变老，</p>
+                    <p>想陪你走过每一个春夏秋冬。</p>
+                    <p class="signature">
+                        <span class="heart">♥</span><br>
+                        永远爱你的我<br>
+                        2026.03.24
+                    </p>
+                </div>
+            </div>
+            <button class="btn-play" onclick="playMusic()">
+                🎵 播放音乐
+            </button>
+        </div>
+    </div>
+
+    <audio id="bgm" loop>
+        <source src="https://www.soundjay.com/misc/sounds/music-box-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function playMusic() {
+            const audio = document.getElementById('bgm');
+            audio.play().catch(e => {
+                alert('点击页面任意位置再试一次～');
+            });
+            document.querySelector('.btn-play').textContent = '🎵 播放中...';
+        }
+
+        // 创建星星特效
+        const sparkleContainer = document.getElementById('sparkles');
+        for (let i = 0; i < 30; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            sparkleContainer.appendChild(sparkle);
+        }
+
+        // 点击任意位置播放音乐
+        document.body.addEventListener('click', function() {
+            const audio = document.getElementById('bgm');
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
